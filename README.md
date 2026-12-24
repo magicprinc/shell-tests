@@ -60,12 +60,11 @@ python .\benchmark.py --shell 'sill=C:\path\to\bash.exe' --bash-flags sill --she
 
 ## Friends of the project
 
-- [Sandy CLI](https://github.com/ahrvoje/sandy_cli) is a small Windows AppContainer launcher that complements this benchmark. Thanks to its author for making process isolation easy to test from the command line. See [Testing with Sandy](docs/testing-with-sandy.md) for a separate, optional run.
+- [Sandy CLI](https://github.com/ahrvoje/sandy_cli) is a small Windows AppContainer launcher that complements this benchmark. Thanks to its author for making process isolation easy to test from the command line. See [Testing with Sandy](docs/testing-with-sandy.md) for a separate, optional run. See also the [JVM compatibility results](results/2026-12-24/sandy-jvm.md).
 
 ## Useful resources
 
 - [GNU Bash manual: simple command expansion](https://www.gnu.org/software/bash/manual/html_node/Simple-Command-Expansion.html) — reference for expansion and redirection order.
 - [MSYS2 filesystem paths and argument conversion](https://www.msys2.org/docs/filesystem-paths/) — explains the native Windows boundary.
 - [sill's public Windows Bash tests](https://github.com/lemonadesaltbagel/sill-bash-tests) — the upstream suite and complementary benchmarks.
-- [brush](https://github.com/reubeno/brush) — a related Bash-compatible interpreter; not independently ranked here.
 - [Original niubash findings](https://github.com/unixwin/niubash/issues/993), [wbsh findings](https://github.com/tomas-trachta/wbsh/issues/291), and [sill test discussion](https://github.com/lemonadesaltbagel/sill/issues/15) — starting points for fixes and retesting.
