@@ -7,7 +7,15 @@ This program compares Windows coding-agent shells. It is not a certification sui
 - `tests/upstream_safe.py`: a 64-case allowlist and harness wrapper for the sill v0.6.4 author suite, **not** copy of the upstream suite. Download the upstream code after inspecting the pinned revision. This wrapper excludes systemwide process searches/kills, fixed root temporary paths, editors, and destructive-path tests.
 - See issue #15 for the measured comparison, known limitations, and public issue links. Criteria for scored local tests are in the data at the top of each Python script. 'Observation' means the contract is intentionally not scored.
 
-## Reproduce
+## Run the whole benchmark
+
+```powershell
+python .\benchmark.py --shell 'sill=C:\path\to\bash.exe' --bash-flags sill --shell 'wbsh=C:\path\to\wbsh.exe' --out .\trial
+```
+
+Add `--suite core`, `--suite pipelines`, `--suite toolchains`, or `--suite extras` to select parts. Repeat `--suite` for several. Add `--speed` to measure launch times after all tests finish. The report lists each mismatch with its input command, expected and actual result, and a reference where one applies. Full streams and status are kept in JSON. The runner reports a direct pass or mismatch; the saved CSV also gives partial credit for workarounds that were tested by hand.
+
+## Run individual scripts
 
 1. Download approved official portable releases; verify published SHA-256, Authenticode status and malware scan before execution. Use a disposable Windows scratch directory, not a real repository. No installer is needed. Use existing Python 3, Git for Windows, PowerShell 7, Node/npm, JDK and launcher paths.
 2. Run with the shell's absolute path. Include `--flags '--noprofile --norc'` for sill and Git Bash; omit it for the tested portable niubash/wbsh. Put output JSON in the scratch directory.

@@ -1,0 +1,522 @@
+{
+  "literal argv and UTF-8": {
+    "basis": "Microsoft C runtime argv rules (Windows interoperability target)",
+    "url": "https://learn.microsoft.com/en-us/cpp/c-language/parsing-c-command-line-arguments"
+  },
+  "for and arithmetic": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Arithmetic"
+  },
+  "if and case fallthrough": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Conditional-Constructs"
+  },
+  "brace sequence": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Brace-Expansion"
+  },
+  "index, negative and size": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "associative literal": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Arrays"
+  },
+  "associative dynamic unset": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Arrays"
+  },
+  "declare -g scope": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "nameref": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "unicode length": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion"
+  },
+  "unicode slice": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion"
+  },
+  "parameter replace": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion"
+  },
+  "arithmetic expansion": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Arithmetic"
+  },
+  "regex match": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Conditional-Constructs"
+  },
+  "nounset assignment in same expansion": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion"
+  },
+  "negative nounset stops": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin"
+  },
+  "errexit stops": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin"
+  },
+  "pipefail": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Pipelines"
+  },
+  "PIPESTATUS": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Pipelines"
+  },
+  "lastpipe": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "trap exit": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins"
+  },
+  "trap err": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins"
+  },
+  "subshell cwd": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Execution-Environment"
+  },
+  "nullglob": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "nullglob bare bracket": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "globstar": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "failglob": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "extglob": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "read IFS": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "read three chars": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "getopts": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins"
+  },
+  "mapfile delimiter": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "quoted heredoc": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "process substitution": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Process-Substitution"
+  },
+  "capture trailing newline": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution"
+  },
+  "capture short file": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution"
+  },
+  "declare uppercase": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "printf quoting round trip": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "fixed descriptor builtin": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "dynamic descriptor builtin": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "fast background wait": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Job-Control-Builtins"
+  },
+  "wait -n": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Job-Control-Builtins"
+  },
+  "BASH_ENV starter": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Startup-Files"
+  },
+  "native Python environment": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "native API-like argument stays literal": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "native .cmd status": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "MSYS cmd double slash": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "PowerShell argument and status": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "binary pipe 256 bytes": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Unicode and space in path": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "subshell reads CRLF file": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "dev null": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "GNU grep regex": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "sed multiline": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "awk 2nd field": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "jq unicode": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "rg exact match": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "make local": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "git --version": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "node Unicode": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "npm local script": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "pwd native flag": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "POSIX shell identity and path lookup": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Search-and-Execution"
+  },
+  "regular file permissions": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "launcher when two variants coexist": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Search-and-Execution"
+  },
+  "path-resolved extensionless script": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Search-and-Execution"
+  },
+  "Bash 5.3 no-fork substitution": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "CRLF sourced direct": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "completion registration noninteractive": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Programmable-Completion-Builtins"
+  },
+  "NO_PROXY exact pass-through only": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "large stdout and stderr independently captured": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "large multi-stage pipe with status and complete bytes": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "PowerShell binary in the middle of pipe": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Bash here-doc to native PowerShell reads exactly": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "complex pipeline grep sed awk sort uniq jq": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "failed middle process and PIPESTATUS": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Pipelines"
+  },
+  "capture pipeline status vector before any commands": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Pipelines"
+  },
+  "append then separate fd and redirect order": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "merge fd 2 when fd 1 is captured": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "redirect order preserve original stdout": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "producer completes when downstream reads briefly": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "JSON quoted argument with Unicode across native runtime": {
+    "basis": "Microsoft C runtime argv rules (Windows interoperability target)",
+    "url": "https://learn.microsoft.com/en-us/cpp/c-language/parsing-c-command-line-arguments"
+  },
+  "PowerShell receives special native args including empty": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Native Python supplies 8KB exact argv": {
+    "basis": "Microsoft C runtime argv rules (Windows interoperability target)",
+    "url": "https://learn.microsoft.com/en-us/cpp/c-language/parsing-c-command-line-arguments"
+  },
+  "NUL separators preserve filenames and whitespace": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "process substitution native compare": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Process-Substitution"
+  },
+  "diff negative preserves status": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Unicode path copy and exact binary verification": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "repeat temp output has latest bytes": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "read-only Git fixture NUL path response": {
+    "basis": "git ls-files -z",
+    "url": "https://git-scm.com/docs/git-ls-files"
+  },
+  "git diff added object names with spaces and pipeline": {
+    "basis": "git diff --name-only -z",
+    "url": "https://git-scm.com/docs/git-diff"
+  },
+  "nonexistent external returns Bash status": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Exit-Status"
+  },
+  "stderr through PowerShell explicit encoding": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "output from PowerShell then restored Bash capture": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "xargs preserves spaces via NUL delimiter": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "pipeline assignment via Bash lastpipe": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "pipe quoted fd through nested shell executable": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "exec replacement does not continue subshell": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins"
+  },
+  "read preserves US control-field delimiter": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "missing file cat substitution recoverable control": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution"
+  },
+  "Python Unicode sequence and argparse": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Python captures child's exact stdin and exit status": {
+    "basis": "Python subprocess documentation",
+    "url": "https://docs.python.org/3/library/subprocess.html"
+  },
+  "Python writes bytes then reads through pipe": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Python create activate and use isolated venv": {
+    "basis": "Python venv documentation",
+    "url": "https://docs.python.org/3/library/venv.html"
+  },
+  "Node standalone ES module on Unicode path": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Node stdin binary integrity through Python": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "npm run from directory with spaces": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Groovy 6 standalone launcher and script arguments": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Groovy UTF-8 output through node-generated stdin": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "JBang offline dependency-free Java script and Unicode argument": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "Gradle offline build and actual Java class execution": {
+    "basis": "Gradle CLI: offline mode",
+    "url": "https://docs.gradle.org/current/userguide/gradle_command_line.html"
+  },
+  "prefix redirection preserves command-substitution input": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Simple-Command-Expansion"
+  },
+  "missing optimized file substitution recoverable": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution"
+  },
+  "nameref writes into callers associative array": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "errexit inherited by command substitution": {
+    "basis": "Benchmark interoperability contract (not a Bash requirement)",
+    "url": "../docs/protocol.md"
+  },
+  "errexit cleared by default in command substitution": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#The-Shopt-Builtin"
+  },
+  "noclobber protects fixture and force operator overrides": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "nested substitution keeps inner variables and cwd private": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution"
+  },
+  "printf percent b preserves control bytes": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "printf percent b stop escape ends entire format": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "alias defined inside subshell cannot escape": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Aliases"
+  },
+  "nameref cannot overwrite readonly target": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "nested loop control levels": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins"
+  },
+  "command substitution retains standalone final CR": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution"
+  },
+  "path word lookup matches quoted positional expansion": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Search-and-Execution"
+  },
+  "temporary assignment does not replace caller value": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Simple-Command-Expansion"
+  },
+  "quoted heredoc preserves variable and backslash": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+  },
+  "completion lookup is stable after explicit removal": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Programmable-Completion-Builtins"
+  },
+  "Bash 5.3 current shell substitution commits simple assignment": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution"
+  },
+  "mapfile delimiter retains interior empty records": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  }
+}
