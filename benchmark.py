@@ -17,6 +17,7 @@ SUITE_SCRIPTS = {
     "pipelines": "matrix_deep_final.py",
     "toolchains": "matrix_tools.py",
     "extras": "matrix_extras.py",
+    "brush-source": "matrix_upstream_brush.py",
 }
 
 

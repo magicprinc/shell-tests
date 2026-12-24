@@ -518,5 +518,45 @@
   "mapfile delimiter retains interior empty records": {
     "basis": "GNU Bash Reference Manual",
     "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins"
+  },
+  "builtin producer writes a full pipe": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Pipelines",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-shell/tests/cases/compat/pipeline.yaml#L62-L77"
+  },
+  "failed parameter expansion stays in its pipeline stage": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-shell/tests/cases/compat/pipeline.yaml#L147-L161"
+  },
+  "quoted here document inside command substitution": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-shell/tests/cases/compat/here.yaml#L372-L407"
+  },
+  "adjacent IFS delimiters keep the inside empty field": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Word-Splitting",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-shell/tests/cases/compat/ifs.yaml#L263-L271"
+  },
+  "fixed-width UTF-8 read keeps the next field": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-shell/tests/cases/compat/builtins/read.yaml#L423-L456"
+  },
+  "local inheritance keeps integer type and parent value": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bash-Builtins",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-builtins/src/declare.rs#L303-L335"
+  },
+  "qualified CMD suffix lookup under Windows PATHEXT": {
+    "basis": "Windows lookup observation, not a GNU Bash requirement",
+    "url": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-core/src/sys/windows/fs.rs#L56-L74",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-core/src/sys/windows/fs.rs#L56-L74"
+  },
+  "source return restores caller arguments": {
+    "basis": "GNU Bash Reference Manual",
+    "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins",
+    "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-shell/tests/cases/compat/builtins/dot.yaml#L94-L116"
   }
 }

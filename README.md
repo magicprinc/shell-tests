@@ -9,6 +9,7 @@ Can a faster Windows shell replace Git Bash for coding agents without changing w
 | [sill](https://github.com/lemonadesaltbagel/sill) | A native Windows Bash-oriented runtime built for coding agents. Its native argument handling kept API routes literal, avoiding a common MSYS path rewrite. It also ships useful CLI tools and publishes its own test suite. |
 | [niubash](https://github.com/unixwin/niubash) | A native Bash-compatible shell with strong results on ordinary Bash semantics. Release 1.5.8 handled the critical expansion, Unicode, and background cases in our general matrix. |
 | [wbsh](https://github.com/tomas-trachta/wbsh) | A compact native shell with the fastest measured launches on this machine. It passed all 62 assertions in the initial compatibility matrix. |
+| [brush](https://github.com/reubeno/brush) | The upstream Rust shell that sill builds on. It starts quickly and is the useful baseline for seeing what sill adds on Windows. |
 | [Git for Windows](https://gitforwindows.org/) | The reference, not a ranked candidate. Familiar script behavior remains valuable even when a native shell is quicker. |
 
 Thanks to the maintainers for making these experiments possible and for documenting trade-offs. Reproductions and corrections are welcome.
@@ -33,20 +34,22 @@ flowchart LR
 
 ## Results: Windows 10, 2026-12-24
 
-| Metric | sill 0.6.4 | niubash 1.5.8 | wbsh 1.2.2 | GNU Bash 5.3.20 |
-|---|---:|---:|---:|---:|
-| General compatibility (105 scored scenarios) | 184/210 | **207/210** | 206/210 | 204/210 |
-| Extra Bash checks | 30/34 | **34/34** | 32/34 | **34/34** |
-| Safe sill-authored subset, measured separately | **126/126** | 98/126 | 102/126 | 90/126 |
-| Median empty shell launch, ms | 29.5 | 38.7 | **22.5** | 51.3 |
+| Metric | niubash 1.5.8 | wbsh 1.2.2 | sill 0.6.4 | brush 0.5.0 | Git Bash reference |
+|---|---:|---:|---:|---:|---:|
+| Main test suites | 207/210 | 206/210 | 184/210 | 171/210 | 204/210 |
+| Extra Bash checks | 34/34 | 32/34 | 30/34 | 24/34 | 34/34 |
+| Cases inspired by brush | 14/14 | 14/14 | 14/14 | 14/14 | 14/14 |
+| **General total** | **255/258** | **252/258** | **228/258** | **209/258** | 252/258 |
+| Safe sill author subset (separate) | 98/126 | 102/126 | 126/126 | 25/126 | 90/126 |
+| Median empty launch, ms | 38.7 | **22.5** | 29.5 | 24.1 | 51.3 |
 
 ✅ 2 = expected behavior. ◐ 1 = verified partial behavior or alternate invocation. ❌ 0 = failure or incorrect output. — = unscored observation or invalid fixture. The author suite reflects sill's portability and packaging goals and uses a minimal PATH; don't combine its score with the general ranking. A single PC and these exact builds are not the whole Windows ecosystem.
 
-**Takeaway:** try **niubash** first when Bash correctness on these workflows matters more than a few milliseconds. Try **wbsh** first for quick launches; check the default JBang launcher and nested Bash in your setup. **sill** is strong on native argument passing and its portable tool bundle, but the tested release has more Bash behavior gaps. Keep Git Bash on hand until your own scripts pass. See [the full scoring table](results/2026-12-24/windows-10-scores.csv).
+**Takeaway:** try **niubash** first when Bash correctness on these workflows matters more than a few milliseconds. Try **wbsh** first for quick launches; check the default JBang launcher and nested Bash in your setup. **sill** is strong on native argument passing and its portable tool bundle, but the tested release has more Bash behavior gaps. Keep Git Bash on hand until your own scripts pass. See [all 202 rows of scores](results/2026-12-24/windows-10-five-shells.csv) and [the brush follow-up](results/2026-12-24/brush-follow-up.md). Brush is a useful engine baseline; its Windows release is marked experimental. The difference between current brush 0.5.0 and sill, which includes brush 0.4.0, is not a pure measurement of fork changes.
 
 ## Quick start
 
-1. Download portable builds from the linked maintainers; check published hashes, signatures and malware scanning. Use a disposable working directory, not an existing project.
+1. Download portable builds from the linked maintainers; check published hashes, signatures and malware scanning. Use a disposable working directory, not an existing project. Run under a separate standard user with no access to work files or secrets. Use a disposable Windows VM for unreviewed full suites.
 2. Pass the full path to each shell. Use `--bash-flags NAME` for sill or GNU Bash; leave it off for portable niubash or wbsh. The output folder must be new.
 
 ```powershell
