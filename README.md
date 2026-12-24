@@ -58,6 +58,10 @@ python .\benchmark.py --shell 'sill=C:\path\to\bash.exe' --bash-flags sill --she
 
 3. Open `trial/report.md`. For a failing test, it shows the command, expected and actual output, exit code, and a link to the rule when one exists. Add `--speed` to measure launch time after the tests, or use `--suite core` for a quick check. See [the full guide](docs/protocol.md), [author suites](docs/author-suites.md), and [what we retested from the original reports](docs/legacy-coverage.md).
 
+## Friends of the project
+
+- [Sandy CLI](https://github.com/ahrvoje/sandy_cli) is a small Windows AppContainer launcher that complements this benchmark. Thanks to its author for making process isolation easy to test from the command line. See [Testing with Sandy](docs/testing-with-sandy.md) for a separate, optional run.
+
 ## Useful resources
 
 - [GNU Bash manual: simple command expansion](https://www.gnu.org/software/bash/manual/html_node/Simple-Command-Expansion.html) — reference for expansion and redirection order.
