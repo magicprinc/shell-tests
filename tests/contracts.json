@@ -558,5 +558,25 @@
     "basis": "GNU Bash Reference Manual",
     "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins",
     "related_upstream": "https://github.com/reubeno/brush/blob/c10a42388bced8949a905fb784040ca31eb1ae93/brush-shell/tests/cases/compat/builtins/dot.yaml#L94-L116"
+  },
+  "PATH script uses BASH_SOURCE to read its sibling": {
+    "basis": "GNU Bash reference: BASH_SOURCE",
+    "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-BASH_005fSOURCE"
+  },
+  "compopt changes and restores a named completion option": {
+    "basis": "GNU Bash reference: compopt",
+    "url": "https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion-Builtins.html"
+  },
+  "type -a finds both synthetic PATH matches in order": {
+    "basis": "GNU Bash reference: type",
+    "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Builtins.html#index-type"
+  },
+  "MSYS_NO_PATHCONV command prefix compared with default and export": {
+    "basis": "gash #30: MSYS compatibility observation",
+    "url": "https://github.com/hex2f/gash/issues/30"
+  },
+  "MSYS2_ARG_CONV_EXCL command prefix compared with default and export": {
+    "basis": "gash #30: MSYS compatibility observation",
+    "url": "https://github.com/hex2f/gash/issues/30"
   }
 }

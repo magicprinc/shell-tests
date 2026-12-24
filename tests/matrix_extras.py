@@ -136,6 +136,16 @@ CASES = [
         0,
         "4\n<alpha>|<>|<omega>",
     ],
+    ['core', 'PATH script uses BASH_SOURCE to read its sibling', './bin/source-sibling-probe || { printf "direct-path control failed\\n"; exit 1; }; PATH="$PWD/bin:$PATH"; source-sibling-probe', 0, 'sibling-ok\nsibling-ok'],
+
+    ['core', 'compopt changes and restores a named completion option', "probe_comp() { COMPREPLY=(red blue); }; complete -F probe_comp probe_cli || exit 1; compopt -o nospace probe_cli || exit 2; state=$(complete -p probe_cli); [[ $state == *'-o nospace'* ]] || exit 3; compopt +o nospace probe_cli || exit 4; state=$(complete -p probe_cli); [[ $state != *'-o nospace'* && $state == *'probe_comp'* ]] || exit 5; printf 'restored\\n'", 0, 'restored'],
+
+    ['core', 'type -a finds both synthetic PATH matches in order', 'PATH="$PWD/child:$PWD/bin:$PATH"\nfound=$(type -a order-probe) || exit 1\nbackslash=\'\\\'\nfound=${found//"$backslash"//}\nfirst=${found%%$\'\\n\'*}\nrest=${found#*$\'\\n\'}\n[[ $first == */child/order-probe && $rest == */bin/order-probe && $rest != *$\'\\n\'* ]] || {\n    printf \'%s\\n\' "$found"\n    exit 2\n}\nprintf \'child then bin\\n\'', 0, 'child then bin'],
+
+    ['observe', 'MSYS_NO_PATHCONV command prefix compared with default and export', 'unset MSYS_NO_PATHCONV MSYS2_ARG_CONV_EXCL; printf \'default: \'; "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE" || exit; printf \'prefix: \'; MSYS_NO_PATHCONV=1 "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE" || exit; printf \'after-prefix: \'; "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE" || exit; printf \'export: \'; export MSYS_NO_PATHCONV=1; "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE"', 0, None],
+
+    ['observe', 'MSYS2_ARG_CONV_EXCL command prefix compared with default and export', 'unset MSYS_NO_PATHCONV MSYS2_ARG_CONV_EXCL; printf \'default: \'; "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE" || exit; printf \'prefix: \'; MSYS2_ARG_CONV_EXCL=\'*\' "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE" || exit; printf \'after-prefix: \'; "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE" || exit; printf \'export: \'; export MSYS2_ARG_CONV_EXCL=\'*\'; "$BENCH_PYTHON" argv.py "$BENCH_PREFIX_FIXTURE"', 0, None],
+
 ]
 
 import argparse,json,os,pathlib as P,random,statistics as st,subprocess as sp,tempfile,time
@@ -151,14 +161,22 @@ env={k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_')}
 for x in ["ENV","BASH_ENV","CDPATH","GLOBIGNORE","SHELLOPTS","BASHOPTS","SILL_NO_TOOLS","RIPGREP_CONFIG_PATH","MSYS2_ARG_CONV_EXCL","MSYS2_ENV_CONV_EXCL","SHELLTRIAL_MARKER"]:env.pop(x,None)
 env["LC_ALL"]="C.UTF-8"
 env["BENCH_PYTHON"]=P.Path(sys.executable).as_posix()
+# Keep a real scratch file as the same MSYS-style argv input for all four calls.
+env["BENCH_PREFIX_FIXTURE"]="/" + root.drive[0].lower() + root.as_posix()[2:] + "/top.txt"
 env["BENCH_PWSH"]="C:/Program Files/PowerShell/pwsh.exe"
 env["BENCH_GIT"]="C:/Program Files/Git/cmd/git.exe"
 env["npm_config_cache"]=str(root/"npm-cache")
 env["npm_config_offline"]="true"
 for d in ["child/deep","bin"]:(root/d).mkdir(parents=True,exist_ok=True)
 files={"top.txt":"ok\n","child/one.txt":"one\n","child/deep/tree.txt":"deep\n","argv.py":"import sys,json; print(json.dumps(sys.argv[1:]))\n","hello.cmd":"@echo off\r\necho %1\r\nexit /b 7\r\n","bin/dual":"#!/bin/sh\nprintf 'extensionless\\n'\n","bin/dual.bat":"@echo off\r\necho batch\r\n","bin/launcher":"#!/bin/sh\ncase \"$0\" in */launcher|*\\\\launcher) printf resolved;; *) printf unresolved;; esac\n","Makefile":"all:\n\t@echo make-ok\n","package.json":'{"name":"shelltrial","version":"1.0.0","scripts":{"probe":"node -e \\"console.log(123)\\""}}',"probe.ps1":"param([string]$x)\r\n[Console]::WriteLine($x)\r\nexit 3\r\n","timing.ps1":"[Console]::WriteLine(42)\r\n","timing.sh":"n=0; for ((i=0;i<1000;i++)); do ((n+=i)); done; printf '%s\\n' \"$n\"\n","crlf.sh":"printf 'yes\\n'\r\n","путь x.fixture":"value\n","start-env.sh":"export SHELLTRIAL_MARKER=yes\n"}
+files.update({
+    'bin/source-sibling-probe': '#!/bin/bash\nbackslash=\'\\\'\nsource_path=${BASH_SOURCE[0]//"$backslash"//}\ncase "$source_path" in\n    */source-sibling-probe) ;;\n    *) printf \'BASH_SOURCE=%s\\n\' "$source_path"; exit 1 ;;\nesac\nIFS= read -r value < "${source_path%/*}/source-sibling-data.txt" || exit 2\nprintf \'%s\\n\' "$value"\n',
+    'bin/source-sibling-data.txt': 'sibling-ok\n',
+    'bin/order-probe': "#!/bin/sh\nprintf 'bin\\n'\n",
+    'child/order-probe': "#!/bin/sh\nprintf 'child\\n'\n",
+})
 for n,v in files.items():(root/n).write_bytes(v.encode("utf-8"))
-for f in ("bin/dual","bin/launcher"):(root/f).chmod(0o755)
+for f in ("bin/dual","bin/launcher","bin/source-sibling-probe","bin/order-probe","child/order-probe"):(root/f).chmod(0o755)
 exe=[a.shell,*a.flags.split()]
 def run(args,extra=None):
  process_env=dict(env,**(extra or {}))
